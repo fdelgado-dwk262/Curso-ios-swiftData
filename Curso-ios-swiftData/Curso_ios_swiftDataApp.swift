@@ -6,12 +6,16 @@
 //
 
 import SwiftUI
+import SwiftData // <--- hace su magia negra por debajo
 
 @main
 struct Curso_ios_swiftDataApp: App {
     var body: some Scene {
         WindowGroup {
-            ContentView()
+            VistaTareas()
         }
+        // crea un contenedor del cual obtenemos un contexto
+        // para el uso del SwiftData
+        .modelContainer(for: Tarea.self)
     }
 }
